@@ -1,16 +1,47 @@
-# React + Vite
+# Users Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Панель управления пользователями на **React** и **Material UI** с загрузкой данных из внешнего REST API.
 
-Currently, two official plugins are available:
+## Функционал
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+* **Работа с API:** асинхронная загрузка списка пользователей с обработкой состояний загрузки (`Loading`) и ошибок (`Error`).
+* **Отображение:** переключение между сеткой карточек и компактной таблицей.
+* **Поиск и фильтрация:** живой поиск по имени и email, фильтрация по полу и стране, кнопка сброса фильтров.
+* **Сортировка:** сортировка пользователей по возрасту (по возрастанию и убыванию).
+* **Пагинация:** постраничный вывод по 12 пользователей на страницу.
+* **Модальные окна:** просмотр подробного профиля пользователя и локальное редактирование данных.
+* **Избранное:** добавление пользователей в избранное с сохранением в `localStorage`.
 
-## React Compiler
+## Стек технологий
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* React + Vite
+* JavaScript (ES6+)
+* Material UI (`@mui/material`, `@mui/icons-material`)
+* Fetch API
+* `localStorage`
 
-## Expanding the ESLint configuration
+## Установка и запуск
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Клонировать репозиторий и перейти в папку проекта:
+   ```bash
+   git clone https://github.com
+   cd net
+   ```
+
+2. Установить зависимости (включая Material UI и иконки):
+   ```bash
+   npm install
+   npm install @mui/material @emotion/react @emotion/styled @mui/icons-material
+   ```
+
+3. Запустить проект в режиме разработки:
+   ```bash
+   npm run dev
+   ```
+
+## Подключение другого API
+
+Адрес эндпоинта и маппинг полей JSON настраиваются в файле `src/api.js`:
+
+1. Заменить значение `API_URL` на нужный адрес сервера.
+2. При необходимости скорректировать путь до массива пользователей в `loadUsersFromApi` и названия полей в функции `normalizeUser`.
